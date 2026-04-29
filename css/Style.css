@@ -1591,9 +1591,12 @@ FAQ
         gap: 9px;
     }
 
+
+
     .nav-links .about {
         /* display: none; */
     }
+
 
 
 
@@ -1891,6 +1894,8 @@ FAQ
         margin-bottom: 10px;
         position: absolute;
         top: 10px;
+        left: 70px;
+
 
 
 
@@ -1900,7 +1905,7 @@ FAQ
         /* display: none; */
         position: absolute;
         top: 3px;
-        right: -90px;
+        right: -130px;
         display: block;
 
 
@@ -1923,7 +1928,11 @@ FAQ
 
 
 
-    .profile-link {
+    #profile-link {
+        display: none;
+    }
+
+    .wth a {
         display: none;
     }
 
@@ -2173,7 +2182,9 @@ FAQ
         width: 100%;
     }
 
-    #profile-link {
+
+
+    #heart-red {
         display: none;
     }
 
