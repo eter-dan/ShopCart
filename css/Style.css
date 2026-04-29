@@ -613,12 +613,12 @@ DEALS
 
 .deals-hero {
     height: 500px;
-    background: url("/images/Banner2.jpg") center/cover no-repeat;
+    background: url("images/Banner2.jpg") center/cover no-repeat;
     /* display: flex; */
     /* align-items: center; */
     /* justify-content: center; */
     /* text-align: center; */
-    padding: 70px 30px;
+    padding: 90px 30px;
     color: white;
 }
 
@@ -966,6 +966,11 @@ PROFILE PAGE
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
     transition: 0.3s;
     cursor: pointer;
+}
+
+.dashboard-card a {
+    color: black;
+    text-decoration: none;
 }
 
 .dashboard-card:hover {

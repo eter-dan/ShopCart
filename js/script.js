@@ -157,7 +157,7 @@ const products = [
     id: 13,
     name: "Wireless Earbuds- Pink ",
     price: 100,
-    image: "/images/img_earbudPink.jfif",
+    image: "images/img_earbudPink.jfif",
     rating: 4,
     originalPrice: 100,
     discountPrice: 59,
