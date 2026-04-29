@@ -19,7 +19,7 @@ const products = [
     id: 2,
     name: "Apple Smart Watch",
     price: 200,
-    image: "images/Apple watch.jfif",
+    image: "images/apple-watch.jfif",
     rating: 5,
     category: "accessorys",
     deal: false,
@@ -28,7 +28,7 @@ const products = [
   },
   {
     id: 3,
-    name: "Apple iPad Pro-  Tab",
+    name: "Apple iPad Pro- Tab",
     price: 999,
     image: "images/Apple iPad Pro.jfif",
     rating: 4,
