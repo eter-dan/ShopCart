@@ -543,6 +543,22 @@ function showFavoriteNotification(message) {
 }
 
 // =====================
+// NOTIFICATION
+// =====================
+
+function showNotification() {
+  const notification = document.getElementById("cart-notification");
+
+  if (notification) {
+    notification.style.display = "block";
+
+    setTimeout(() => {
+      notification.style.display = "none";
+    }, 2000);
+  }
+}
+
+// =====================
 // FILTER PRODUCTS
 // =====================
 function filterProducts(category) {
