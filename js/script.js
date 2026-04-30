@@ -209,11 +209,10 @@ function addToCart(productId) {
   }
 }
 
-function addToCartAndGoCart(productId) {
-  addToCart(productId);
-
+window.addToCartAndGoCart = function (productId) {
+  alert("Added to cart ");
   window.location.href = "cart.html";
-}
+};
 // =====================
 // REMOVE FROM CART
 // =====================
