@@ -1918,6 +1918,7 @@ FAQ
 /* mobile screen */
 @media(max-width:600px) {
 
+
     body {
         padding-top: 55px;
     }
@@ -2560,6 +2561,9 @@ FAQ
         border-bottom: 1px solid #eee;
         height: 9vh;
         z-index: 1;
+        width: 100%;
+        /* display: none; */
+
     }
 
     .search-icon {
@@ -2569,7 +2573,7 @@ FAQ
 
     .mobile-search-input {
         flex: 1;
-        padding: 10px 12px;
+        padding: 5px 6px;
         border: 1px solid #ddd;
         border-radius: 25px;
         outline: none;
