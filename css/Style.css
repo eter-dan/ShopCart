@@ -33,7 +33,7 @@ body {
     background-color: #f5f5f5;
     margin: 0;
     padding: 0;
-    padding-top: 40px;
+    padding-top: 10px;
     overflow-x: hidden;
     transform: none;
 
@@ -66,7 +66,9 @@ NAV BAR
 
 .navbar {
     display: flex;
-    justify-content: space-around;
+
+    justify-content: space-between;
+    /* justify-content: center;     */
     align-items: center;
     padding: 20px;
     background-color: white;
@@ -79,6 +81,8 @@ NAV BAR
     z-index: 9999;
     /* margin-bottom: 100px; */
 }
+
+
 
 .nav-links {
     display: flex;
@@ -115,22 +119,43 @@ menu {
     cursor: pointer;
 }
 
+.search-box {
+    /* padding: 1px; */
+    background-color: #f5f5f5;
+    /* border-radius: 30px; */
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid #ccc;
+
+}
+
+.search-box i {
+    background-color: #f5f5f5;
+    padding: 10px;
+    border-radius: 10px;
+}
+
 .search-box input {
     padding: 8px 12px;
     width: 200px;
     border: 1px solid #ccc;
-    /* border-radius: 5px; */
-    border-top-left-radius: 30px;
-    border-bottom-left-radius: 30px;
+    /* border-radius: 30px; */
+    /* border-top-left-radius: 30px; */
+    /* border-bottom-left-radius: 30px; */
     font-size: 16px;
+
 
 }
 
 .sBtn {
     padding: 9px;
-    border-bottom-right-radius: 30px;
-    border-top-right-radius: 30px;
+    /* border-bottom-right-radius: 30px; */
+    /* border-top-right-radius: 30px; */
     cursor: pointer;
+    background: none;
+    position: absolute;
+    right: inherit;
 
 }
 
@@ -138,12 +163,13 @@ menu {
     display: flex;
     align-items: center;
     gap: 1rem;
+    /* display: none; */
 }
 
 .header-right {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 1rem;
 
 }
 
@@ -254,6 +280,10 @@ CART PAGE
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#cart-items {
+    margin-top: 0px;
 }
 
 .empty-cart h2 {
@@ -623,7 +653,10 @@ DEALS
 
 .deals-hero {
     height: 500px;
-    background: url("images/Banner2.jpg") center/cover no-repeat;
+    background-image: url("../images/Banner2.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
     /* display: flex; */
     /* align-items: center; */
     /* justify-content: center; */
@@ -832,7 +865,7 @@ MOBILE NAVIGATION MENU
 
 
 #total-price {
-    font-size: 20px;
+    font-size: 17px;
     /* display: none; */
     font-weight: bold;
     margin-top: 20px;
@@ -1577,6 +1610,10 @@ FAQ
 /* Table-screen */
 @media(max-width: 1024px) {
 
+    body {
+        padding-top: 40px;
+    }
+
     .navbar {
         padding: 20px;
         background: rgb(184, 212, 255);
@@ -1592,6 +1629,7 @@ FAQ
     .navbar {
         display: inline-flex;
         justify-content: space-between;
+        height: 5vh;
     }
 
     .nav-links {
@@ -1637,6 +1675,10 @@ FAQ
 
     .sBtn {
         /* display: none; */
+    }
+
+    .search-box i {
+        display: none;
     }
 
     .products {
@@ -1877,14 +1919,17 @@ FAQ
 @media(max-width:600px) {
 
     body {
-        padding-top: 25px;
+        padding-top: 55px;
     }
+
 
     /* header / heading */
     .navbar {
-        flex-direction: column;
-        /* align-self: center; */
-        gap: 10px;
+        display: flex;
+        align-content: center;
+        align-items: center;
+        align-self: center;
+        justify-content: space-between;
         background-color: rgb(0, 78, 0);
         height: 65px;
 
@@ -1895,32 +1940,40 @@ FAQ
 
 
 
+
+
     .upfoot {
         display: none;
     }
 
     .logo {
         color: white;
-        margin-bottom: 10px;
-        position: absolute;
-        top: 10px;
-        left: 70px;
+        /* margin-bottom: 10px; */
+        /* position: absolute; */
+
+        justify-content: space-between;
 
 
 
 
     }
 
+    .menu-btn {
+        display: block;
+    }
+
     .navbar .menu {
         /* display: none; */
-        position: absolute;
-        top: 3px;
-        right: -130px;
+        /* position: absolute; */
+        /* top: 3px; */
+        /* right: -180px; */
         display: block;
 
 
 
     }
+
+
 
     /* top-bar */
     .top-bar {
@@ -1954,10 +2007,10 @@ FAQ
         background-color: rgb(224, 224, 224);
         position: absolute;
         top: 60px;
-        /* right: 3px; */
+        right: 0;
         padding: 40px;
         width: 100%;
-        /* height: 70vh; */
+
 
 
     }
@@ -1966,6 +2019,7 @@ FAQ
 
     .nav-links {
         display: none;
+        /* display: block; */
     }
 
 
@@ -1979,6 +2033,7 @@ FAQ
         background-color: white;
         width: 100%;
         display: none;
+
 
     }
 
@@ -2209,6 +2264,7 @@ FAQ
         width: 90%;
         padding: 10px;
         margin-bottom: 90px;
+        margin-top: 80px;
     }
 
     .paymenth1 {
