@@ -209,10 +209,11 @@ function addToCart(productId) {
   }
 }
 
-window.addToCartAndGoCart = function (productId) {
-  alert("Added to cart ");
+function addToCartAndGoCart(productId) {
+  addToCart(productId);
+
   window.location.href = "cart.html";
-};
+}
 // =====================
 // REMOVE FROM CART
 // =====================
@@ -563,7 +564,7 @@ const sortSelect = document.getElementById("sortProducts");
 
 if (sortSelect) {
   sortSelect.addEventListener("change", function () {
-    const container = document.querySelector(".products-container");
+    const container = document.querySelector("#products-container");
     const products = Array.from(container.querySelectorAll(".product-card"));
 
     if (this.value === "low") {
