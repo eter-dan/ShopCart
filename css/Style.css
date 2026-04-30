@@ -7,6 +7,8 @@
     font-family: 'Poppins', sans-serif;
 }
 
+
+
 #cart-notification {
     position: fixed;
     top: 80px;
@@ -1400,6 +1402,8 @@ FAV PRODS
 
 .fav-head {
     text-align: center;
+    margin-top: 90px;
+
 }
 
 .fav-head h2 {
@@ -1413,11 +1417,17 @@ FAV PRODS
 
 }
 
+#favoritesContainer.empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
 .no-favorites {
+    grid-column: 1 / -1;
+    /* span all 4 columns */
     text-align: center;
-    padding: 80px 20px;
-
-
 }
 
 .no-favorites h2 {
@@ -1465,6 +1475,44 @@ FAV-NOTIFICATION BANNER
 /* ===========
 SERACH
 =========== */
+
+.search-box {
+    position: relative;
+}
+
+#search-dropdown {
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: none;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 999;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.search-item:hover {
+    background: #f2f2f2;
+}
+
+.search-item img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
 /* SEARCH */
 .mobile-search {
     display: flex;
@@ -1483,6 +1531,8 @@ SERACH
     display: none;
 
 }
+
+
 
 .results {
     margin-top: 20px;
@@ -1611,6 +1661,10 @@ FAQ
 
 
 
+
+
+
+
 /* Table-screen */
 @media(max-width: 1024px) {
 
@@ -1623,6 +1677,8 @@ FAQ
         background: rgb(184, 212, 255);
         height: 80px;
     }
+
+
 
 
 
@@ -1892,7 +1948,7 @@ FAQ
 
     .fav-head {
         /* display: none; */
-        margin-top: 60px;
+        margin-top: 90px;
     }
 
     .favorite-notification {
@@ -1906,6 +1962,25 @@ FAQ
     .faq-section {
         max-width: 500px;
         width: 100%;
+    }
+
+    /* Style the mobile dropdown */
+    #mobile-search-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        display: none;
+        max-height: 300px;
+        overflow-y: auto;
+        z-index: 99999;
+    }
+
+    .no-favorites {
+        /* display: none; */
     }
 
 
@@ -1923,11 +1998,34 @@ FAQ
 /* mobile screen */
 @media(max-width:600px) {
 
+    input {
+        font-size: 16px;
+    }
+
+
+    textarea {
+        font-size: 16px;
+    }
 
     body {
         padding-top: 55px;
     }
 
+
+    /* Style the mobile dropdown */
+    #mobile-search-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        display: none;
+        max-height: 300px;
+        overflow-y: auto;
+        z-index: 99999;
+    }
 
     /* header / heading */
     .navbar {
@@ -2565,11 +2663,13 @@ FAQ
         background: #dfd8d8;
         border-bottom: 1px solid #eee;
         height: 7vh;
-        z-index: 1;
+        z-index: 9998;
         width: 100%;
         /* display: none; */
 
     }
+
+
 
     .search-icon {
         font-size: 18px;

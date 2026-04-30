@@ -469,41 +469,62 @@ if (checkoutBtn) {
 // SEARCH PRODUCTS -DSK
 // =====================
 
-const searchInput = document.getElementById("search-input");
+// =====================
+// SEARCH PRODUCTS - UNIFIED (Desktop + Mobile)
+// =====================
 
-if (searchInput) {
-  searchInput.addEventListener("keyup", function () {
-    const searchValue = searchInput.value.toLowerCase();
+function setupSearch(inputId, dropdownId) {
+  const input = document.getElementById(inputId);
+  const dropdown = document.getElementById(dropdownId);
 
-    const productCards = document.querySelectorAll(".product-card");
+  if (!input || !dropdown) return;
 
-    productCards.forEach((card) => {
-      const productName = card.querySelector("h3").textContent.toLowerCase();
+  input.addEventListener("input", function () {
+    const value = input.value.toLowerCase().trim();
 
-      if (productName.includes(searchValue)) {
-        card.style.display = "block";
-      } else {
-        card.style.display = "none";
-      }
-    });
+    dropdown.innerHTML = "";
+
+    if (value === "") {
+      dropdown.style.display = "none";
+      return;
+    }
+
+    const filtered = products.filter((product) =>
+      product.name.toLowerCase().includes(value),
+    );
+
+    if (filtered.length === 0) {
+      dropdown.innerHTML = `<div class="search-item"><span>No results found</span></div>`;
+    } else {
+      filtered.forEach((product) => {
+        const item = document.createElement("div");
+        item.classList.add("search-item");
+        item.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <span>${product.name}</span>
+        `;
+        item.addEventListener("click", () => {
+          window.location.href =
+            "product.html?name=" + encodeURIComponent(product.name);
+        });
+        dropdown.appendChild(item);
+      });
+    }
+
+    dropdown.style.display = "block";
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener("click", function (e) {
+    if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.style.display = "none";
+    }
   });
 }
 
-// =====================
-// NOTIFICATION
-// =====================
-
-function showNotification() {
-  const notification = document.getElementById("cart-notification");
-
-  if (notification) {
-    notification.style.display = "block";
-
-    setTimeout(() => {
-      notification.style.display = "none";
-    }, 2000);
-  }
-}
+// Initialize both search bars
+setupSearch("search-input", "search-dropdown"); // Desktop
+setupSearch("mobile-search", "mobile-search-dropdown"); // Mobile & Tablet
 
 // =========================
 // ADDED TO FAV-NOTIFICATION
@@ -880,13 +901,16 @@ function loadFavorites() {
   if (!favoritesContainer) return;
 
   favoritesContainer.innerHTML = "";
+  favoritesContainer.classList.remove("empty");
 
   // CHECK IF EMPTY
   if (favorites.length === 0) {
+    favoritesContainer.classList.add("empty");
     favoritesContainer.innerHTML = `
 
     <div class="no-favorites">
 
+       
       <h2>❤️ No Favorites Yet</h2>
       <p>Products you add to favorites will appear here.</p>
 
